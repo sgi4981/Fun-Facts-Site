@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Facts — Kids Learning Centre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(160deg, #1e3a8a 0%, #0369a1 50%, #065f46 100%);
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-emoji {
+            position: absolute;
+            animation: floatUp linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* ── Header ── */
+        .header-card {
+            background: white;
+            border-radius: 30px;
+            padding: 35px 30px 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #1d4ed8, #0891b2, #059669, #16a34a, #0891b2, #1d4ed8);
+            background-size: 200% 100%;
+            animation: barSlide 4s linear infinite;
+        }
+
+        @keyframes barSlide {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .centre-name {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .today-label { font-size: 1rem; color: #6b7280; font-weight: 700; margin-bottom: 4px; }
+
+        .today-date {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.8rem, 5.5vw, 3.8rem);
+            background: linear-gradient(135deg, #1d4ed8, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+        .badge {
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .badge-blue   { background: #dbeafe; color: #1e40af; }
+        .badge-green  { background: #d1fae5; color: #065f46; }
+        .badge-teal   { background: #cffafe; color: #0e7490; }
+        .badge-navy   { background: #e0f2fe; color: #0369a1; }
+
+        /* ── Section title ── */
+        .section-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 12px rgba(0,0,0,0.25);
+        }
+
+        /* ── Fact cards ── */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .fact-card {
+            background: white;
+            border-radius: 24px;
+            padding: 26px 22px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: cardIn 0.5s ease both;
+            border-top: 6px solid #e5e7eb;
+        }
+
+        .fact-card:nth-child(1) { border-top-color: #1d4ed8; animation-delay: 0.1s; }
+        .fact-card:nth-child(2) { border-top-color: #059669; animation-delay: 0.2s; }
+        .fact-card:nth-child(3) { border-top-color: #0891b2; animation-delay: 0.3s; }
+        .fact-card:nth-child(4) { border-top-color: #16a34a; animation-delay: 0.4s; }
+
+        .fact-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .fact-emoji-lg { font-size: 2.8rem; margin-bottom: 10px; display: block; }
+        .fact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: #6b7280; font-weight: 800; margin-bottom: 5px; }
+        .fact-text  { font-size: 0.98rem; color: #1f2937; line-height: 1.6; font-weight: 700; }
+
+        /* ── Picker section ── */
+        .picker-section {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.22);
+            text-align: center;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .picker-section::after {
+            content: '🔭';
+            position: absolute;
+            font-size: 9rem;
+            right: -10px; bottom: -15px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .picker-title    { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: #1d4ed8; margin-bottom: 8px; }
+        .picker-subtitle { color: #6b7280; font-weight: 700; font-size: 1.05rem; margin-bottom: 28px; }
+
+        .picker-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+        #datePicker {
+            padding: 14px 20px;
+            border: 3px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            color: #111827;
+            outline: none;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        #datePicker:focus { border-color: #1d4ed8; }
+
+        .discover-btn {
+            background: linear-gradient(135deg, #1d4ed8, #059669);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .discover-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(29,78,216,0.4); }
+        .discover-btn:active { transform: translateY(0); }
+
+        /* ── Result section ── */
+        #resultSection { display: none; margin-top: 35px; padding-top: 28px; border-top: 3px dashed #e5e7eb; }
+        #resultSection.visible { display: block; animation: fadeSlideIn 0.5s ease; }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header    { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #1f2937; margin-bottom: 5px; }
+        .result-subheader { color: #6b7280; font-weight: 700; margin-bottom: 22px; }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            text-align: left;
+        }
+
+        .result-card { background: linear-gradient(135deg, #eff6ff, #f0fdf4); border: 2px solid #bfdbfe; border-radius: 18px; padding: 20px; }
+        .result-card .fact-emoji-lg { font-size: 2.2rem; margin-bottom: 8px; }
+        .result-card .fact-text { font-size: 0.92rem; }
+
+        .hint { margin-top: 22px; color: #9ca3af; font-weight: 700; font-style: italic; }
+
+        footer { text-align: center; padding: 20px; color: rgba(255,255,255,0.8); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="floating-bg" id="floatingBg"></div>
+
+<div class="container">
+
+    <div class="header-card">
+        <div class="top-bar"></div>
+        <div class="centre-name">🌍 Kids Learning Centre 🚀</div>
+        <div class="today-label">Today is</div>
+        <div class="today-date" id="todayDate"></div>
+        <div class="badges" id="todayBadges"></div>
+    </div>
+
+    <h2 class="section-title">🔭 Historical &amp; Space Facts About Today!</h2>
+    <div class="facts-grid" id="todayFacts"></div>
+
+    <div class="picker-section">
+        <div class="picker-title">🗓️ Explore Any Date in History!</div>
+        <div class="picker-subtitle">Pick a date and uncover remarkable historical and space facts!</div>
+        <div class="picker-row">
+            <input type="date" id="datePicker" />
+            <button class="discover-btn" onclick="showDateFacts()">Discover Facts! 🚀</button>
+        </div>
+        <div id="resultSection">
+            <div class="result-header" id="resultHeader"></div>
+            <div class="result-subheader" id="resultSubheader"></div>
+            <div class="result-grid" id="resultGrid"></div>
+        </div>
+        <p class="hint" id="hintText">👆 Choose a date above to explore history!</p>
+    </div>
+
+</div>
+
+<footer>Explore history and space — one date at a time!</footer>
+
+<script>
+// ── Facts database — historical & space facts ────────────────────────
+const factsByDate = {
+    "01-01": [
+        { emoji:"📜", label:"History",       text:"Julius Caesar made January 1st New Year's Day in 45 BC. Before that, March 1st was the Roman new year — so January used to be month 11!" },
+        { emoji:"🏛️", label:"History",       text:"On January 1, 1863, Abraham Lincoln's Emancipation Proclamation came into effect, declaring enslaved people in Confederate states to be free." },
+        { emoji:"🔭", label:"Space",         text:"On January 1, 1801, astronomer Giuseppe Piazzi discovered Ceres — the largest object in the asteroid belt between Mars and Jupiter!" },
+        { emoji:"🌍", label:"History",       text:"On January 1, 1901, six Australian colonies united to form the Commonwealth of Australia. It's one of the world's youngest yet most stable democracies!" }
+    ],
+    "01-15": [
+        { emoji:"✊", label:"History",       text:"Martin Luther King Jr. was born on January 15, 1929. He led the American Civil Rights Movement and changed laws through peaceful protest, not violence." },
+        { emoji:"🚌", label:"History",       text:"The Montgomery Bus Boycott (1955–56), inspired by Rosa Parks and led by MLK, lasted 381 days. African Americans walked miles to work — and won!" },
+        { emoji:"🎖️", label:"History",       text:"MLK won the Nobel Peace Prize in 1964 at age 35 — the youngest winner at the time. He donated the entire $54,000 prize money to the Civil Rights Movement!" },
+        { emoji:"📚", label:"History",       text:"MLK skipped two high-school grades and entered Morehouse College at just 15 years old. He later earned a PhD from Boston University." }
+    ],
+    "01-17": [
+        { emoji:"⚡", label:"Science History", text:"Benjamin Franklin was born in 1706. His 1752 kite-in-a-storm experiment proved lightning is electricity, leading to his invention of the lightning rod — which saved countless buildings and lives!" },
+        { emoji:"📜", label:"History",         text:"Franklin helped draft both the Declaration of Independence (1776) and the US Constitution (1787) — the two documents that became the foundation of modern democracy." },
+        { emoji:"🕊️", label:"History",         text:"Franklin negotiated the Treaty of Paris in 1783, convincing Britain to formally recognise American independence — one of the most successful diplomatic missions in history." },
+        { emoji:"🌩️", label:"Science History", text:"Franklin also discovered that storms travel from southwest to northeast by tracking a hurricane up the east coast — making him one of the world's first meteorologists!" }
+    ],
+    "01-27": [
+        { emoji:"🎵", label:"History",       text:"Wolfgang Amadeus Mozart was born on January 27, 1756, in Salzburg, Austria. He is widely considered one of the greatest musical geniuses who ever lived." },
+        { emoji:"🎼", label:"History",       text:"Mozart composed his first symphony at age 8 and had already performed for European royalty at age 6. By 13, he had written his first opera." },
+        { emoji:"🧠", label:"History",       text:"Mozart could hear a piece of music once and write it down from memory, perfectly. He composed over 800 works — including 41 symphonies and 27 piano concertos." },
+        { emoji:"📝", label:"History",       text:"Mozart died aged just 35 in 1791, leaving his final work — the Requiem — unfinished. Over 230 years later, his music is still performed every day around the world." }
+    ],
+    "02-02": [
+        { emoji:"🦔", label:"History",       text:"The Groundhog Day tradition comes from a German immigrant custom brought to Pennsylvania in the 1800s. The original animal was a badger or hedgehog — not a groundhog!" },
+        { emoji:"📅", label:"History",       text:"Groundhog Day falls on 'Candlemas', a medieval Christian feast day exactly halfway between the winter solstice and spring equinox — an important marker in agricultural calendars." },
+        { emoji:"🔬", label:"Science",       text:"Scientists have studied Punxsutawney Phil's predictions since 1887. His accuracy rate is about 40% — worse than random chance! Human weather stations are far more reliable." },
+        { emoji:"🌍", label:"History",       text:"The first official Groundhog Day ceremony was held on February 2, 1887, in Punxsutawney, Pennsylvania. The tradition has continued without interruption for over 135 years." }
+    ],
+    "02-12": [
+        { emoji:"🐒", label:"History",       text:"Charles Darwin AND Abraham Lincoln were BOTH born on February 12, 1809 — the exact same day! One transformed our understanding of life on Earth; the other transformed a nation." },
+        { emoji:"🚢", label:"Science History", text:"Darwin spent 5 years (1831–36) aboard HMS Beagle. In the Galápagos Islands he observed that species change over generations — what we now call evolution by natural selection." },
+        { emoji:"📚", label:"Science History", text:"Darwin delayed publishing his theory for 20 years, fearing controversy. His book 'On the Origin of Species' (1859) is one of the most important and influential books ever written." },
+        { emoji:"🏛️", label:"History",       text:"Lincoln guided the US through its deadliest conflict — the Civil War (1861–65) — and abolished slavery with the 13th Amendment. He was assassinated just 5 days after the war ended." }
+    ],
+    "02-14": [
+        { emoji:"📜", label:"History",       text:"The real Saint Valentine was a Roman priest in the 3rd century who secretly married soldiers after Emperor Claudius II banned marriage, believing single men made better warriors." },
+        { emoji:"💌", label:"History",       text:"The oldest surviving Valentine's card was written in 1415 by Charles, Duke of Orleans, while imprisoned in the Tower of London — a love poem sent across the Channel to his wife in France." },
+        { emoji:"🌹", label:"History",       text:"The tradition of sending Valentine's cards exploded in the 1840s when Britain's Penny Post made postage affordable for ordinary working people for the first time." },
+        { emoji:"🍫", label:"History",       text:"Richard Cadbury invented the heart-shaped box of chocolates for Valentine's Day in 1861. His company, Cadbury, still exists today — over 160 years later!" }
+    ],
+    "02-18": [
+        { emoji:"🪐", label:"Space",         text:"On February 18, 1930, 24-year-old astronomer Clyde Tombaugh discovered Pluto! For 76 years it was the 9th planet — until scientists reclassified it as a 'dwarf planet' in 2006." },
+        { emoji:"🔭", label:"Space",         text:"Pluto is 5.9 billion km from Earth. NASA's New Horizons probe took 9.5 YEARS to reach it after launching in 2006 — and sent back stunning close-up images in 2015!" },
+        { emoji:"❄️", label:"Space",         text:"Pluto's surface temperature is −229°C. It has mountains of frozen water ice, plains of liquid nitrogen ice, and a thin atmosphere that freezes and falls as snow." },
+        { emoji:"🌍", label:"Space",         text:"Pluto is smaller than Earth's Moon — just 2,376 km wide — yet it has 5 moons of its own! Its largest moon, Charon, is so big that Pluto and Charon orbit each other." }
+    ],
+    "02-29": [
+        { emoji:"🌍", label:"Astronomy",     text:"Leap Day exists because Earth takes 365.2422 days to orbit the Sun — not a neat 365. Without leap years, our calendar would drift by 24 days every century!" },
+        { emoji:"📅", label:"History",       text:"Julius Caesar introduced the first leap year system in 46 BC. Pope Gregory XIII refined it in 1582 — the Gregorian calendar we still use today!" },
+        { emoji:"🎂", label:"History",       text:"About 5 million people worldwide were born on February 29 — only 1 in every 1,461 people. They are called 'leaplings' and must decide which day to celebrate in non-leap years." },
+        { emoji:"🌌", label:"Space",         text:"A day on Venus is longer than a year on Venus! Venus rotates so slowly it completes an orbit of the Sun before completing one full rotation on its axis — no need for leap years!" }
+    ],
+    "03-08": [
+        { emoji:"🔬", label:"History",       text:"Marie Curie was born in 1867 in Poland. She discovered two new elements — radium and polonium — and won the Nobel Prize in Physics (1903) AND Chemistry (1911)." },
+        { emoji:"✈️", label:"History",       text:"Amelia Earhart became the first woman to fly solo across the Atlantic Ocean in 1932 — completing the 3,200 km journey in under 15 hours in a single-engine plane." },
+        { emoji:"🏛️", label:"History",       text:"The first International Women's Day was celebrated in 1911 across Austria, Denmark, Germany and Switzerland — women were demanding the right to vote and work." },
+        { emoji:"🌍", label:"History",       text:"New Zealand was the first country to give women the right to vote in 1893. It took until 1928 for women in Britain to vote on equal terms with men, and 1965 in the USA for all women's votes to be protected." }
+    ],
+    "03-14": [
+        { emoji:"π",  label:"Maths History", text:"Pi (π) has been studied for 4,000 years. Ancient Egyptians approximated it as 3.16 in 1650 BC. Today computers have calculated it to over 100 trillion decimal places!" },
+        { emoji:"⚛️", label:"History",       text:"Albert Einstein was born on March 14, 1879 — Pi Day! His equation E=mc² showed that mass can be converted to enormous energy. This principle underlies both nuclear power and atomic weapons." },
+        { emoji:"🌌", label:"Space",         text:"Einstein's General Theory of Relativity (1915) predicted that massive objects warp space-time, causing gravity. This was confirmed in 1919 by observing light bending around the Sun during a solar eclipse!" },
+        { emoji:"🔬", label:"Science History", text:"Archimedes (287–212 BC) was the first to systematically calculate pi using geometry. He proved it lay between 3.1408 and 3.1428 — remarkably accurate for ancient times with no calculators!" }
+    ],
+    "03-17": [
+        { emoji:"☘️", label:"History",       text:"The real Saint Patrick (385–461 AD) was actually British — born in Roman Britain. He was kidnapped by Irish raiders aged 16 and enslaved in Ireland for 6 years before escaping and returning as a missionary." },
+        { emoji:"🚢", label:"History",       text:"During Ireland's Great Famine (1845–52), a potato blight caused mass starvation. Over 1 million people died and 2 million emigrated — mostly to America — where they spread St. Patrick's Day traditions." },
+        { emoji:"🏙️", label:"History",       text:"The first St. Patrick's Day parade was held not in Ireland but in Boston, USA, in 1737. Ireland itself didn't hold a national parade until 1931 — nearly 200 years after the Americans started!" },
+        { emoji:"🌍", label:"History",       text:"Ireland gained independence from Britain in 1922 after the War of Independence (1919–21). It was one of the first successful anti-colonial independence movements of the 20th century." }
+    ],
+    "04-01": [
+        { emoji:"📜", label:"History",       text:"One theory says April Fools' began in 1582 when France switched to the Gregorian calendar. People who hadn't heard the news kept celebrating New Year in April and were mocked as 'April fools'." },
+        { emoji:"📺", label:"History",       text:"The BBC's 1957 'Swiss Spaghetti Harvest' prank on Panorama was so convincing that hundreds of viewers rang the BBC asking how to grow their own spaghetti trees!" },
+        { emoji:"🪐", label:"History",       text:"In 1976, the BBC astronomer Patrick Moore told radio listeners that a rare planetary alignment at 9:47am would briefly reduce Earth's gravity. Dozens of people rang in claiming they had floated!" },
+        { emoji:"📰", label:"History",       text:"In 1992, US National Public Radio announced that Richard Nixon was running for president again with the slogan 'I didn't do anything wrong, and I won't do it again.' The phones flooded with outraged callers." }
+    ],
+    "04-12": [
+        { emoji:"🚀", label:"Space",         text:"On April 12, 1961, Yuri Gagarin became the FIRST human in space! His Vostok 1 spacecraft completed one orbit of Earth in just 108 minutes — at speeds of 27,400 km/h." },
+        { emoji:"🧑‍🚀", label:"Space",         text:"Gagarin ejected from his capsule at 7 km altitude and parachuted to Earth separately — the Vostok capsule wasn't designed to land with a person inside. He landed in a farmer's field in Russia!" },
+        { emoji:"🛸", label:"Space",         text:"On April 12, 1981 — exactly 20 years after Gagarin — the Space Shuttle Columbia made its first flight, beginning a new era of reusable spacecraft that served NASA for 30 years." },
+        { emoji:"🌍", label:"History",       text:"After his flight, Gagarin became a global superstar. He toured 30 countries in 2 years and was given a hero's welcome in Moscow with a parade through Red Square watched by millions." }
+    ],
+    "04-19": [
+        { emoji:"🛸", label:"Space",         text:"On April 19, 1971, the USSR launched Salyut 1 — the world's FIRST ever space station! It orbited Earth at 200 km altitude for 175 days and proved humans could live and work in space long-term." },
+        { emoji:"🚀", label:"Space",         text:"On April 19, 1975, India launched its first satellite — Aryabhata — named after the 5th-century Indian mathematician who calculated the value of pi and estimated Earth's circumference!" },
+        { emoji:"⚔️", label:"History",       text:"On April 19, 1775, the first shots of the American Revolution were fired at Lexington and Concord, Massachusetts — the moment 13 colonies began their fight for independence from Britain." },
+        { emoji:"🏇", label:"History",       text:"The night before (April 18–19), Paul Revere made his famous midnight ride to warn colonists 'The British are coming!' — one of history's most celebrated intelligence missions!" }
+    ],
+    "04-22": [
+        { emoji:"🌍", label:"History",       text:"The first Earth Day was April 22, 1970 — 20 million Americans took to the streets protesting pollution. Within months it directly led to the creation of the US Environmental Protection Agency!" },
+        { emoji:"♻️", label:"History",       text:"Before Earth Day, it was perfectly legal to dump toxic waste into rivers and poison the air with factory smoke. The environmental movement triggered by Earth Day changed laws in countries worldwide." },
+        { emoji:"🛰️", label:"Space",         text:"NASA's Landsat satellites (first launched 1972) let scientists track deforestation and ice loss from orbit for the first time. This Earth-observing data has been collected continuously for over 50 years!" },
+        { emoji:"🌳", label:"History",       text:"Earth Day was proposed by US Senator Gaylord Nelson, inspired by massive oil spills off Santa Barbara in 1969. Today 193 countries participate, making it the planet's largest annual civic event." }
+    ],
+    "04-23": [
+        { emoji:"🎭", label:"History",       text:"William Shakespeare was born on April 23, 1564, in Stratford-upon-Avon. He invented over 1,700 English words we still use today — including 'bedroom', 'lonely', 'generous', and 'obscene'!" },
+        { emoji:"📚", label:"History",       text:"Shakespeare wrote 37 plays and 154 sonnets. His works have been translated into every major language and are performed more often than those of any other playwright in history." },
+        { emoji:"🏛️", label:"History",       text:"The Globe Theatre (built 1599) held up to 3,000 spectators. 'Groundlings' paid just 1 penny to stand — making theatre one of the first truly mass entertainment forms accessible to all classes." },
+        { emoji:"🌍", label:"History",       text:"Shakespeare died on April 23, 1616 — apparently his 52nd birthday. He shares this death date with Miguel de Cervantes (Don Quixote's author), which is why April 23 is World Book Day." }
+    ],
+    "05-04": [
+        { emoji:"🌌", label:"Space",         text:"The concept of 'the Force' binding the galaxy mirrors real physics — gravitational fields really do hold galaxies together, and dark matter (still mysterious!) makes up 27% of the universe." },
+        { emoji:"🚀", label:"History",       text:"Star Wars (1977) was rejected by every major studio before 20th Century Fox agreed to produce it. Its special effects were so revolutionary that George Lucas founded Industrial Light & Magic (ILM) to create them." },
+        { emoji:"🎬", label:"History",       text:"George Lucas was deeply inspired by Japanese samurai films — especially Akira Kurosawa's 'The Hidden Fortress' (1958). Darth Vader's helmet was inspired by samurai armour designs." },
+        { emoji:"🌍", label:"Space",         text:"The Star Destroyer designs in Star Wars were inspired by real 1960s NASA spacecraft concept art. George Lucas spent months studying NASA designs and space photography before filming began." }
+    ],
+    "05-25": [
+        { emoji:"🚀", label:"History",       text:"On May 25, 1961, President JFK announced America's goal: 'We choose to go to the Moon in this decade.' NASA had only 15 minutes of human spaceflight experience at the time. They landed 8 years later." },
+        { emoji:"🌌", label:"Space",         text:"The Apollo programme employed 400,000 scientists, engineers and technicians across the USA. It remains the largest peacetime scientific mobilisation in human history." },
+        { emoji:"🏔️", label:"History",       text:"On May 29, 1953, Edmund Hillary and Tenzing Norgay became the first humans to reach the summit of Mount Everest — the highest point on Earth at 8,849 metres above sea level." },
+        { emoji:"📻", label:"History",       text:"The news of Everest's conquest reached London on May 2 — the morning of Queen Elizabeth II's coronation. It was front-page news across the entire world, celebrated as a coronation gift to the new Queen." }
+    ],
+    "06-05": [
+        { emoji:"🌿", label:"History",       text:"The first United Nations Environment Conference was held in Stockholm in 1972, leading to the creation of the UN Environment Programme (UNEP) and making June 5 World Environment Day." },
+        { emoji:"🌳", label:"Space",         text:"The Amazon rainforest is so large it creates its own weather system! NASA satellites have tracked 'flying rivers' of water vapour from the Amazon that bring rain to South America's interior." },
+        { emoji:"🔬", label:"Science History", text:"Rachel Carson's 1962 book 'Silent Spring' exposed the dangers of pesticides like DDT. It is credited with launching the modern environmental movement and leading to the US ban on DDT in 1972." },
+        { emoji:"💧", label:"History",       text:"The 1970 Clean Air Act and 1972 Clean Water Act — both inspired by the environmental movement — dramatically reduced pollution in US cities. The Thames in London also recovered: otters now live in the river again!" }
+    ],
+    "06-08": [
+        { emoji:"🌊", label:"Science",       text:"We have better maps of the surface of Mars than of Earth's ocean floor! Only about 20% of the ocean floor has been mapped in detail. The deep ocean remains largely unexplored territory." },
+        { emoji:"🐳", label:"Science",       text:"Blue whales are the largest animals ever known to have lived on Earth — bigger than any dinosaur. A blue whale's heart is the size of a small car and can be heard 3 km away." },
+        { emoji:"🔭", label:"Space",         text:"Bioluminescence — the ability of sea creatures to produce their own light — may inspire future spacecraft materials. Scientists study deep-sea organisms to develop new light-emitting technologies." },
+        { emoji:"🏛️", label:"History",       text:"Ancient Polynesian navigators crossed the Pacific Ocean (the world's largest ocean) over 3,000 years ago using only stars, wave patterns and bird behaviour — no instruments whatsoever!" }
+    ],
+    "06-16": [
+        { emoji:"🚀", label:"Space",         text:"On June 16, 1963, Valentina Tereshkova became the FIRST woman in space! She orbited Earth 48 times over 3 days aboard Vostok 6 — logging more space time than all American astronauts combined at that point." },
+        { emoji:"🧑‍🚀", label:"Space",         text:"Tereshkova was a factory worker and amateur parachutist — not a trained pilot. She was selected from 400 candidates and given only 18 months of training before her historic flight." },
+        { emoji:"🌍", label:"History",       text:"No other woman flew to space for 19 years after Tereshkova. Sally Ride became the first American woman in space in 1983 — 20 years after the Soviets had already done it!" },
+        { emoji:"⭐", label:"History",       text:"Tereshkova's call sign was 'Chaika' (Seagull). After her flight, she became a politician and diplomat. A crater on the Moon and an asteroid are both named after her." }
+    ],
+    "07-04": [
+        { emoji:"📜", label:"History",       text:"On July 4, 1776, the Continental Congress formally adopted the Declaration of Independence. Thomas Jefferson drafted most of it in just 17 days, drawing on Enlightenment ideas from John Locke." },
+        { emoji:"🏛️", label:"History",       text:"The Declaration's central idea — that governments derive their power from 'the consent of the governed' and can be overthrown if they fail the people — was radical and revolutionary for 1776." },
+        { emoji:"⚔️", label:"History",       text:"The American Revolutionary War (1775–83) inspired France's Revolution just 6 years later. Both were driven by Enlightenment ideas about liberty and rights that reshaped political philosophy worldwide." },
+        { emoji:"🌍", label:"History",       text:"Both John Adams and Thomas Jefferson — the 2nd and 3rd US Presidents — died on July 4, 1826, exactly 50 years to the day after independence. Adams's last words were 'Jefferson still survives' — unaware Jefferson had died hours earlier." }
+    ],
+    "07-16": [
+        { emoji:"🚀", label:"Space",         text:"On July 16, 1969, Apollo 11 launched from Kennedy Space Center. The Saturn V rocket was 111 metres tall — as tall as a 36-storey building — and burned 20 tonnes of fuel per second at launch." },
+        { emoji:"⚡", label:"Space",         text:"The Saturn V remains the most powerful rocket ever built, producing 34.5 million newtons of thrust — equivalent to 85 Hoover Dams operating simultaneously at full capacity." },
+        { emoji:"💻", label:"Space",         text:"The Apollo Guidance Computer had just 4 KB of RAM and ran at 0.043 MHz. Your smartphone is roughly 100 million times more powerful — yet the Apollo computer navigated humans to the Moon and back." },
+        { emoji:"🌕", label:"Space",         text:"The journey to the Moon took 3 days. The crew travelled at 39,000 km/h — fast enough to circumnavigate Earth in just over an hour — yet the Moon was still days away." }
+    ],
+    "07-20": [
+        { emoji:"🌕", label:"Space",         text:"On July 20, 1969, Neil Armstrong stepped onto the Moon and said: 'That's one small step for man, one giant leap for mankind.' Over 600 million people watched on TV — the largest audience in history at the time." },
+        { emoji:"🧑‍🚀", label:"Space",         text:"Buzz Aldrin joined Armstrong on the surface. Michael Collins orbited alone above in the Command Module — the most isolated human in history, completely cut off behind the Moon with no radio contact with Earth." },
+        { emoji:"🏁", label:"History",       text:"The Moon race was driven by Cold War rivalry. The USSR reached space first (Sputnik, 1957), then first human (Gagarin, 1961). The US won the Moon race — widely considered humanity's greatest technological achievement." },
+        { emoji:"👣", label:"Space",         text:"Armstrong and Aldrin's footprints are still on the Moon. With no wind, rain or geological activity to erode them, they could remain visible for millions of years — humanity's most permanent marks." }
+    ],
+    "08-12": [
+        { emoji:"🐘", label:"Natural History", text:"Elephants have roamed Earth for 55 million years. The woolly mammoth — a close relative — only went extinct about 4,000 years ago, when the Great Pyramid of Giza was already 500 years old!" },
+        { emoji:"⚔️", label:"History",       text:"Hannibal of Carthage famously crossed the Alps with 37 war elephants in 218 BC to attack the Roman Empire. The elephants were used to terrify Roman horses and break enemy lines." },
+        { emoji:"🧠", label:"Science",       text:"Elephant brains weigh 5 kg — the largest of any land animal. Research shows elephants use tools, mourn their dead, cooperate to solve problems, and even appear to comfort each other." },
+        { emoji:"🦷", label:"Science",       text:"Elephants grow 6 sets of teeth in their lifetime. When the last set wears down (around age 70), they can no longer chew — this is what ultimately causes natural death in old elephants." }
+    ],
+    "09-05": [
+        { emoji:"🙏", label:"History",       text:"Mother Teresa (born Agnes Gonxha Bojaxhiu) arrived in Calcutta in 1929. After witnessing mass poverty, she left her convent school in 1948 to work directly in the slums, founding the Missionaries of Charity in 1950." },
+        { emoji:"🌍", label:"History",       text:"The Missionaries of Charity grew from 13 members in Calcutta to 4,500 sisters running schools, orphanages, and hospices in 133 countries by the time of Teresa's death in 1997." },
+        { emoji:"🏅", label:"History",       text:"She won the Nobel Peace Prize in 1979. When told there would be a formal banquet in her honour, she asked the organisers to cancel it and donate the £6,000 cost to the poor instead." },
+        { emoji:"📚", label:"History",       text:"Mother Teresa was declared a saint by the Catholic Church in 2016 — just 19 years after her death. The normal process takes decades or centuries; her canonisation was unusually fast." }
+    ],
+    "09-12": [
+        { emoji:"🎤", label:"History",       text:"On September 12, 1962, President Kennedy gave his famous 'We choose to go to the Moon' speech at Rice University. He challenged NASA to achieve a Moon landing by 1970 — they did it 7 months early!" },
+        { emoji:"🌌", label:"Space",         text:"When Kennedy made his speech, no human had spent more than 5 hours in space. He was asking NASA to fly 800,000 km in total within 8 years — an almost unimaginable engineering challenge at the time." },
+        { emoji:"🚀", label:"Space",         text:"Kennedy's Moon challenge created 400,000 jobs and led to breakthroughs in computing, materials science, and communications. Technologies developed for Apollo include memory foam, water filters, and scratch-resistant lenses." },
+        { emoji:"🏛️", label:"History",       text:"Kennedy was assassinated in November 1963, never seeing the Moon landing. But his vision drove NASA forward. When Apollo 11 landed in July 1969, it was dedicated to his memory." }
+    ],
+    "10-04": [
+        { emoji:"🛸", label:"Space",         text:"On October 4, 1957, the USSR launched Sputnik 1 — the FIRST artificial satellite ever! It was just 58 cm across and beeped as it orbited Earth every 96 minutes. The Space Age had begun." },
+        { emoji:"😱", label:"History",       text:"Sputnik's launch shocked America — the USSR had demonstrated they could put objects into orbit, meaning missiles could theoretically be launched from space. This panic directly triggered the Space Race." },
+        { emoji:"📡", label:"Space",         text:"Sputnik orbited Earth 1,440 times over 3 months. Its radio beep could be picked up by any amateur shortwave radio. Millions of people around the world listened to it passing overhead." },
+        { emoji:"💻", label:"History",       text:"Sputnik's launch caused the US to create NASA (1958) and fund the Advanced Research Projects Agency (ARPA). ARPA's computer network, ARPANET, eventually became the modern internet!" }
+    ],
+    "10-05": [
+        { emoji:"📜", label:"History",       text:"The first schools in history were in ancient Sumer (modern Iraq) around 3000 BC. Students wrote on clay tablets using cuneiform — the world's earliest writing system — learning accounting and administration." },
+        { emoji:"🏛️", label:"History",       text:"The Library of Alexandria (3rd century BC) was the ancient world's greatest centre of learning, holding over 700,000 scrolls. Its partial destruction is one of history's great intellectual tragedies." },
+        { emoji:"📚", label:"History",       text:"Johannes Gutenberg's printing press (1440) transformed civilisation. Before it, each book took months to hand-copy. Within 50 years of its invention, over 20 million printed books existed in Europe." },
+        { emoji:"🎓", label:"History",       text:"The University of Bologna (founded 1088) is the world's oldest university still operating. Oxford University was founded in 1096 — making it older than the Aztec Empire, which didn't rise until the 1300s!" }
+    ],
+    "10-31": [
+        { emoji:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", label:"History",       text:"Halloween derives from the ancient Celtic festival of Samhain (pronounced 'sow-in'), celebrated 2,000 years ago across Ireland, Scotland and northern France as the end of harvest and beginning of winter." },
+        { emoji:"🏮", label:"History",       text:"The Irish carved 'jack-o-lanterns' from turnips to ward off evil spirits on Samhain night. When Irish immigrants arrived in America in the 1840s, they discovered pumpkins were far easier to carve!" },
+        { emoji:"🔥", label:"History",       text:"Samhain bonfires were enormous community events where people gathered, burned crops and animal bones, and made predictions about the coming winter — vital information for agricultural communities." },
+        { emoji:"📜", label:"History",       text:"'Trick or treating' became a formal American custom in the 1920s–30s as communities organised door-to-door rounds to reduce Halloween vandalism. The candy handout replaced the earlier tradition of giving soul cakes." }
+    ],
+    "11-03": [
+        { emoji:"🐕", label:"Space",         text:"On November 3, 1957, Laika became the first living creature to orbit Earth! The stray dog from Moscow was launched aboard Sputnik 2, just 4 weeks after Sputnik 1 — proving mammals could survive in space." },
+        { emoji:"🛸", label:"Space",         text:"Sputnik 2 was launched so quickly after Sputnik 1 that engineers had no time to design a re-entry system. Laika's mission showed the USSR's rapid pace — and put enormous pressure on the American space programme." },
+        { emoji:"🚀", label:"Space",         text:"Laika's mission provided crucial medical data showing that mammals could survive launch and microgravity — data that directly enabled Yuri Gagarin's crewed flight just 4 years later in 1961." },
+        { emoji:"🌍", label:"History",       text:"Laika's story sparked the world's first major public debate about animal rights in scientific research — a conversation that continues today in laboratories and ethics committees around the world." }
+    ],
+    "11-05": [
+        { emoji:"💣", label:"History",       text:"On November 5, 1605, Guy Fawkes and 12 co-conspirators planned to blow up Parliament with 36 barrels of gunpowder — enough explosive to have levelled several city blocks and killed the King and entire Parliament." },
+        { emoji:"📜", label:"History",       text:"The Gunpowder Plot was a response to persecution of Catholics under Protestant King James I. The conspirators hoped to trigger a Catholic uprising and install a new ruler." },
+        { emoji:"🔍", label:"History",       text:"The plot was uncovered when conspirator Francis Tresham sent an anonymous warning letter to his Catholic brother-in-law, Lord Monteagle, urging him to stay away from Parliament on November 5th." },
+        { emoji:"🎆", label:"History",       text:"Guy Fawkes was caught guarding the barrels in the cellar, tortured, and executed. Parliament declared November 5th a national day of thanksgiving — a tradition maintained for over 400 years!" }
+    ],
+    "11-11": [
+        { emoji:"🕊️", label:"History",       text:"At 11:11am on November 11, 1918, World War I ended. The Armistice was actually signed at 5am — but commanders kept firing for 6 hours so officers could claim 'last shots fired', causing thousands more deaths." },
+        { emoji:"🌺", label:"History",       text:"Red poppies are the symbol of remembrance because they grew in the churned-up battlefields of Flanders, Belgium. Canadian doctor John McCrae wrote the famous poem 'In Flanders Fields' in 1915." },
+        { emoji:"⚔️", label:"History",       text:"WWI (1914–18) killed 20 million people and wounded 21 million more. It introduced machine guns, tanks, poison gas, submarines, and aerial bombing — completely transforming warfare in just 4 years." },
+        { emoji:"🏛️", label:"History",       text:"WWI ended four empires: Ottoman, Austro-Hungarian, German, and Russian Romanov. It completely redrawn the map of Europe and the Middle East — the effects still shape global politics over 100 years later." }
+    ],
+    "11-19": [
+        { emoji:"💧", label:"History",       text:"London's 'Great Stink' of 1858 was so overwhelming — the Thames was essentially an open sewer — that Parliament could not sit. Engineer Joseph Bazalgette was commissioned to build 83 miles of sewers in just 6 years." },
+        { emoji:"🔬", label:"Science History", text:"Dr John Snow mapped a cholera outbreak in London in 1854, tracing it to a contaminated water pump. He removed the pump handle and the outbreak stopped — founding modern epidemiology and germ theory." },
+        { emoji:"🌍", label:"History",       text:"The Romans built advanced sewer systems in 600 BC (the Cloaca Maxima is still partially in use today!). But this knowledge was largely lost after Rome fell — medieval cities had no sewers for over 1,000 years." },
+        { emoji:"🏗️", label:"Science History", text:"Clean water and sanitation is credited by historians as the single greatest life-saving advance in human history — responsible for more lives saved than all vaccines and antibiotics combined." }
+    ],
+    "12-10": [
+        { emoji:"💡", label:"History",       text:"Alfred Nobel (1833–96) invented dynamite in 1867 and became enormously wealthy. Horrified when a newspaper mistakenly printed his obituary calling him 'the merchant of death', he left $186 million to fund the Nobel Prizes." },
+        { emoji:"🏅", label:"History",       text:"The youngest Nobel Prize winner ever was Malala Yousafzai, who won the Peace Prize in 2014 at age 17 for campaigning for girls' education after surviving a Taliban assassination attempt in 2012." },
+        { emoji:"🔬", label:"History",       text:"Marie Curie won the Nobel Prize in Physics (1903) and Chemistry (1911) — the only person ever to win Nobel Prizes in two different scientific disciplines. She remains the most decorated woman in Nobel history." },
+        { emoji:"⚛️", label:"Science History", text:"The Nobel Prize in Physics 1922 went to Niels Bohr for his model of the atom. His work, alongside Einstein's and Curie's, established the foundations of quantum physics — the science behind every modern electronic device." }
+    ],
+    "12-17": [
+        { emoji:"✈️", label:"History",       text:"On December 17, 1903, Orville and Wilbur Wright made the first powered, controlled aeroplane flight in Kitty Hawk, North Carolina. The first flight lasted just 12 seconds and covered 37 metres!" },
+        { emoji:"🚀", label:"History",       text:"The Wright Brothers' first flight happened just 66 years before humans landed on the Moon. In one human lifetime, aviation went from a 12-second hop to a journey of 384,000 km to the lunar surface." },
+        { emoji:"🌍", label:"History",       text:"Before the Wright Brothers, many scientists believed heavier-than-air flight was physically impossible. The New York Times predicted in 1903 that powered flight was 1 to 10 million years away — the Wright Brothers succeeded a week later." },
+        { emoji:"🛩️", label:"History",       text:"The Wright Brothers were bicycle mechanics — not scientists or engineers. They figured out aerodynamics through methodical experiments in a homemade wind tunnel, proving that persistence and systematic testing can solve any problem." }
+    ],
+    "12-21": [
+        { emoji:"🌍", label:"Astronomy",     text:"The winter solstice happens because Earth is tilted 23.5° on its axis as it orbits the Sun. Without this tilt, every day of the year would be the same length and temperature — no seasons at all!" },
+        { emoji:"🏛️", label:"History",       text:"Stonehenge (built ~3000 BC) and Newgrange in Ireland (built ~3200 BC) were both precisely aligned to the winter solstice sunrise — they are essentially stone calendars built 5,000 years ago, older than the Great Pyramid." },
+        { emoji:"🌟", label:"Astronomy",     text:"On the winter solstice, the North Pole is tilted 23.5° away from the Sun. Above the Arctic Circle, the Sun doesn't rise at all — it's 24 hours of complete darkness. In Antarctica, it's 24 hours of sunlight!" },
+        { emoji:"📅", label:"History",       text:"Ancient Romans celebrated 'Saturnalia' during the solstice — a week of feasting, candles and gift-giving where social roles were reversed and masters served slaves. Many Christmas traditions originated in Saturnalia." }
+    ],
+    "12-25": [
+        { emoji:"📜", label:"History",       text:"Christmas on December 25th wasn't decided until 336 AD by the Roman Emperor Constantine. The Bible doesn't state what date Jesus was born — early Christians debated dates ranging from January to May!" },
+        { emoji:"🎄", label:"History",       text:"Christmas trees originated in Germany in the 16th century. They became fashionable in Britain in 1848 when a magazine illustrated Queen Victoria and Prince Albert around a decorated tree — and the whole country copied them." },
+        { emoji:"🌍", label:"History",       text:"Many Christmas traditions — gift-giving, feasting, candles, decorating with greenery — originate from Roman Saturnalia and Germanic Yule festivals that pre-date Christianity by centuries." },
+        { emoji:"🎅", label:"History",       text:"The legend of Santa Claus comes from the real Saint Nicholas of Myra (4th century Turkey), famous for secret gift-giving to the poor. The modern red-suited version was standardised by Coca-Cola's 1931 advertising campaign!" }
+    ],
+    "12-31": [
+        { emoji:"📜", label:"History",       text:"Different civilisations have measured time very differently: the Babylonian new year fell in spring, the Chinese New Year varies each year, and the Jewish New Year (Rosh Hashanah) falls in autumn — there is no universal 'correct' new year!" },
+        { emoji:"📅", label:"History",       text:"The Gregorian calendar we use today was introduced by Pope Gregory XIII in 1582. Britain and its colonies didn't adopt it until 1752 — causing 11 days to be simply deleted from September that year. People rioted!" },
+        { emoji:"🌍", label:"History",       text:"The Times Square ball drop has occurred every year since 1907, except 1942–43 due to wartime blackouts. The original ball was made of iron and wood; today's ball weighs 5,386 kg and contains 2,688 crystal panels." },
+        { emoji:"🚀", label:"Space",         text:"On December 31, 1999, the world feared 'Y2K' — that computer systems would crash at midnight as the date rolled from '99 to '00. Governments spent $300 billion fixing code, and the millennium passed without major incident!" }
+    ]
+};
+
+// ── Month facts — historical & space themed ──────────────────────────
+const monthFacts = {
+    1:  { emoji:"🔭", text:"January 1, 1801: Astronomer Giuseppe Piazzi discovered Ceres — the first asteroid ever found. He spotted it from Palermo, Sicily, with a telescope, and at first thought it might be a new planet." },
+    2:  { emoji:"🪐", text:"February 18, 1930: Clyde Tombaugh discovered Pluto — then considered the 9th planet. He was just 24 years old, working at the Lowell Observatory in Arizona, and spotted it by comparing photographic plates." },
+    3:  { emoji:"⚛️", text:"March 14, 1879: Albert Einstein was born. His theories of special and general relativity fundamentally changed our understanding of space, time, gravity, and the structure of the universe." },
+    4:  { emoji:"🚀", text:"April 12, 1961: Yuri Gagarin became the first human in space, completing one orbit of Earth in 108 minutes. April is one of the most important months in the history of space exploration." },
+    5:  { emoji:"🌕", text:"May 25, 1961: President Kennedy challenged NASA to land humans on the Moon by the end of the decade. With less than 15 minutes of US crewed spaceflight experience at the time, it was one of history's boldest scientific bets." },
+    6:  { emoji:"👩‍🚀", text:"June 16, 1963: Valentina Tereshkova became the first woman in space, orbiting Earth 48 times aboard Vostok 6. She logged more time in space than all American astronauts combined up to that point!" },
+    7:  { emoji:"🌕", text:"July 20, 1969: Humans first walked on the Moon. In one decade, humanity went from no human spaceflight experience to walking on another world — arguably the greatest technological achievement in history." },
+    8:  { emoji:"🪐", text:"August 25, 1989: Voyager 2 flew past Neptune — the most distant planet from the Sun — having travelled for 12 years since its 1977 launch. It is now the second furthest human-made object from Earth." },
+    9:  { emoji:"🎤", text:"September 12, 1962: President Kennedy gave his famous 'We choose to go to the Moon' speech. His challenge set in motion the greatest peacetime scientific mobilisation in human history." },
+    10: { emoji:"📡", text:"October 4, 1957: The Soviet Union launched Sputnik 1 — the world's first artificial satellite — beginning the Space Age. Its beep was heard by radio listeners worldwide as it passed overhead every 96 minutes." },
+    11: { emoji:"⚔️", text:"November 11, 1918: World War I ended at 11:11am. In 4 years, the war killed 20 million people and toppled four empires, completely redrawing the map of the world in ways still felt today." },
+    12: { emoji:"✈️", text:"December 17, 1903: The Wright Brothers made the first powered aeroplane flight — 12 seconds over 37 metres. Just 66 years later, humans walked on the Moon. Aviation transformed the world faster than any technology before it." }
+};
+
+// ── Day-name facts — etymology & history ─────────────────────────────
+const dayFacts = [
+    { emoji:"☀️", text:"Sunday is 'Sun's Day' — named after the Sun god worshipped by ancient Romans, Germanic tribes, and Norse peoples. Almost every early civilisation built temples aligned to the Sun's position on this day." },
+    { emoji:"🌙", text:"Monday is 'Moon's Day' — named after the Roman Moon goddess Luna. The Moon has governed calendars, tides, planting cycles, and religious festivals across virtually every human civilisation." },
+    { emoji:"⚔️", text:"Tuesday is named after Tiw (or Tyr), the Norse god of law, justice and battle. In French, it's 'Mardi' (Mars's Day) — after the Roman god of war. War gods were clearly important to ancient peoples!" },
+    { emoji:"⚡", text:"Wednesday is named after Woden (Odin), chief of the Norse gods and god of wisdom, war and poetry. In French it's 'Mercredi' (Mercury's Day) — Mercury being the Roman messenger god associated with speed and communication." },
+    { emoji:"🔨", text:"Thursday is named after Thor, the Norse god of thunder and lightning. The Romans called this day 'Jovis Dies' (Jupiter's Day) — Jupiter being the Roman equivalent of Thor as the sky god who wielded thunderbolts." },
+    { emoji:"💫", text:"Friday is named after Frigg (or Freya), the Norse goddess of love, marriage, and fate. In French it's 'Vendredi' (Venus's Day) — Venus being the Roman goddess of love. Both cultures chose a goddess of love for this day!" },
+    { emoji:"🪐", text:"Saturday is named after Saturn, the Roman god of time, harvest and agriculture. It's the only English day of the week still named after a Roman deity rather than a Norse one — a direct Roman legacy in English!" }
+];
+
+// ── Utilities ─────────────────────────────────────────────────────────
+function getDayOfYear(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    return Math.floor((date - start) / 86400000);
+}
+
+function isLeapYear(year) {
+    return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+}
+
+function daysInYear(year) { return isLeapYear(year) ? 366 : 365; }
+
+function ordinal(n) {
+    const s = ['th','st','nd','rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+function fmtKey(date) {
+    return String(date.getMonth() + 1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+}
+
+function mathFact(date) {
+    const day = date.getDate(), month = date.getMonth() + 1, year = date.getFullYear();
+    if (day === month)
+        return { emoji:"🔢", label:"Calendar Curiosity", text:`The day (${day}) matches the month (${month}) — mathematicians call this a 'mirror date'. They occur 12 times a year, one per month.` };
+    const isPrime = n => { if (n < 2) return false; for (let i = 2; i <= Math.sqrt(n); i++) if (n%i===0) return false; return true; };
+    if (isPrime(day))
+        return { emoji:"🔢", label:"Prime Number", text:`The ${ordinal(day)} is a prime number — divisible only by 1 and itself. The ancient Greeks studied prime numbers as early as 300 BC. Euclid proved there are infinitely many primes!` };
+    return { emoji:"📅", label:"Calendar Fact", text:`${year} is ${isLeapYear(year) ? 'a leap year with 366 days. Julius Caesar introduced leap years in 46 BC — Pope Gregory XIII refined the system in 1582.' : 'not a leap year. The Gregorian calendar adds a leap day every 4 years (with exceptions) to keep pace with Earth\'s 365.2422-day orbit.'}` };
+}
+
+function getFactsForDate(date) {
+    const key       = fmtKey(date);
+    const dayOfYear = getDayOfYear(date);
+    const daysLeft  = daysInYear(date.getFullYear()) - dayOfYear;
+    const dow       = date.getDay();
+    const month     = date.getMonth() + 1;
+
+    let facts = factsByDate[key] ? [...factsByDate[key]] : [];
+
+    facts.push({ emoji:"📅", label:"Day of the Year",
+        text:`This is the ${ordinal(dayOfYear)} day of ${date.getFullYear()}. There ${daysLeft===1?'is':'are'} ${daysLeft} day${daysLeft===1?'':'s'} remaining in the year.` });
+
+    facts.push({ emoji: dayFacts[dow].emoji, label:"Day Name — Historical Origin", text: dayFacts[dow].text });
+
+    if (facts.length < 4)
+        facts.push({ emoji: monthFacts[month].emoji, label:"This Month in History", text: monthFacts[month].text });
+
+    if (facts.length < 4)
+        facts.push(mathFact(date));
+
+    return facts.slice(0, 4);
+}
+
+// ── Page init ─────────────────────────────────────────────────────────
+function initPage() {
+    const today = new Date();
+    const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    document.getElementById('todayDate').textContent =
+        `${DAYS[today.getDay()]}, ${MONTHS[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
+
+    const doy  = getDayOfYear(today);
+    const left = daysInYear(today.getFullYear()) - doy;
+    document.getElementById('todayBadges').innerHTML = `
+        <span class="badge badge-blue">Day ${doy} of ${daysInYear(today.getFullYear())}</span>
+        <span class="badge badge-green">${left} days remaining</span>
+        <span class="badge badge-teal">Week ${Math.ceil(doy/7)} of 52</span>
+        <span class="badge badge-navy">${isLeapYear(today.getFullYear()) ? '🐸 Leap Year' : '📅 ' + today.getFullYear()}</span>
+    `;
+
+    renderCards(getFactsForDate(today), 'todayFacts', false);
+
+    document.getElementById('datePicker').value = today.toISOString().slice(0,10);
+
+    createFloatingEmojis();
+}
+
+function renderCards(facts, containerId, isResult) {
+    const cls = isResult ? 'result-card' : 'fact-card';
+    document.getElementById(containerId).innerHTML = facts.map((f, i) => `
+        <div class="${cls}" ${!isResult ? `style="animation-delay:${(i+1)*0.12}s"` : ''}>
+            <span class="fact-emoji-lg">${f.emoji}</span>
+            <div class="fact-label">${f.label || 'Fact'}</div>
+            <div class="fact-text">${f.text}</div>
+        </div>
+    `).join('');
+}
+
+function showDateFacts() {
+    const val = document.getElementById('datePicker').value;
+    if (!val) { alert('Please select a date first!'); return; }
+
+    const [y, m, d]  = val.split('-').map(Number);
+    const date        = new Date(y, m-1, d);
+    const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    document.getElementById('resultHeader').textContent =
+        `${DAYS[date.getDay()]}, ${MONTHS[date.getMonth()]} ${d}, ${y}`;
+    document.getElementById('resultSubheader').textContent = 'Historical and space facts for this date:';
+
+    renderCards(getFactsForDate(date), 'resultGrid', true);
+
+    const sec = document.getElementById('resultSection');
+    sec.className = '';
+    void sec.offsetWidth;
+    sec.className = 'visible';
+    document.getElementById('hintText').style.display = 'none';
+    sec.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function createFloatingEmojis() {
+    const emojis = ['🚀','🌍','🌟','🔭','🪐','⭐','🌕','🛸','📜','⚔️','🏛️','🔬','📚','🌌','🌠'];
+    const bg = document.getElementById('floatingBg');
+    emojis.forEach((e, i) => {
+        const el = document.createElement('div');
+        el.className = 'float-emoji';
+        el.textContent = e;
+        el.style.left = `${(i / emojis.length) * 100}%`;
+        el.style.fontSize = `${1.5 + Math.random() * 2}rem`;
+        el.style.animationDuration  = `${20 + Math.random() * 20}s`;
+        el.style.animationDelay     = `-${Math.random() * 25}s`;
+        bg.appendChild(el);
+    });
+}
+
+initPage();
+</script>
+</body>
+</html>
